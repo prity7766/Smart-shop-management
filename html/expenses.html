@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dukaan Saathi | Expense Management</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-body expense-page">
+
+<div class="expense-wrapper">
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="mobile-menu-btn border-0"
+            id="expenseMenuToggle"
+            type="button">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="expenseSidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-shop"></i>
+            </div>
+
+            <div>
+                <h4>Dukaan Saathi</h4>
+                <small>BUSINESS ASSISTANT</small>
+            </div>
+
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="products.html" class="sidebar-link">
+                <i class="bi bi-box-seam"></i>
+                Inventory
+            </a>
+
+            <a href="sales.html" class="sidebar-link">
+                <i class="bi bi-cart3"></i>
+                Sales
+            </a>
+
+            <a href="expenses.html" class="sidebar-link active">
+                <i class="bi bi-wallet2"></i>
+                Expenses
+            </a>
+
+
+            <a href="voice.html" class="sidebar-link">
+            <i class="bi bi-mic"></i>
+            <span>Voice Assistant</span>
+            </a>
+
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            <div class="help-icon">
+                <i class="bi bi-headset"></i>
+            </div>
+
+            <h6>Need Help?</h6>
+
+            <p>We're here to help your business grow.</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main expense-main">
+
+        <!-- PAGE HEADER -->
+        <div class="dashboard-header">
+
+            <div>
+
+                <p class="header-date">
+                    BUSINESS MANAGEMENT
+                </p>
+
+                <h2>Expense Management</h2>
+
+                <p class="header-subtitle">
+                    Track and manage your daily business expenses.
+                </p>
+
+            </div>
+
+            <a href="dashboard.html" class="btn btn-outline-success">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <div class="summary-card expense-summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-calendar-day"></i>
+                        </div>
+
+                        <span class="trend neutral">
+                            TODAY
+                        </span>
+
+                    </div>
+
+                    <p>Today's Expenses</p>
+
+                    <h3 id="todayExpenses">₹0.00</h3>
+
+                    <small>Total expenses recorded today</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="summary-card expense-summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+
+                        <span class="trend negative">
+                            TOTAL
+                        </span>
+
+                    </div>
+
+                    <p>Total Expenses</p>
+
+                    <h3 id="totalExpenses">₹0.00</h3>
+
+                    <small>All recorded business expenses</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="summary-card expense-summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <span class="trend neutral">
+                            RECORDS
+                        </span>
+
+                    </div>
+
+                    <p>Total Expense Records</p>
+
+                    <h3 id="totalExpenseRecords">0</h3>
+
+                    <small>Total saved expense entries</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD EXPENSE FORM -->
+        <div class="dashboard-panel mb-4 expense-form-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h5>
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add New Expense
+                    </h5>
+
+                    <p>Enter your business expense details below.</p>
+
+                </div>
+
+            </div>
+
+
+            <form id="expenseForm">
+
+                <div class="row g-3">
+
+                    <!-- Expense Name -->
+                    <div class="col-md-4">
+
+                        <label for="expenseName" class="form-label">
+                            Expense Name
+                        </label>
+
+                        <input type="text"
+                               id="expenseName"
+                               class="form-control"
+                               placeholder="e.g. Shop Electricity"
+                               required>
+
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="col-md-4">
+
+                        <label for="expenseCategory" class="form-label">
+                            Category
+                        </label>
+
+                        <select id="expenseCategory"
+                                class="form-select"
+                                required>
+
+                            <option value="">Choose category</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Stock Purchase">Stock Purchase</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Amount -->
+                    <div class="col-md-4">
+
+                        <label for="expenseAmount" class="form-label">
+                            Amount (₹)
+                        </label>
+
+                        <input type="number"
+                               id="expenseAmount"
+                               class="form-control"
+                               placeholder="Enter amount"
+                               min="0.01"
+                               step="0.01"
+                               required>
+
+                    </div>
+
+
+                    <!-- Date -->
+                    <div class="col-md-4">
+
+                        <label for="expenseDate" class="form-label">
+                            Expense Date
+                        </label>
+
+                        <input type="date"
+                               id="expenseDate"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="col-md-8">
+
+                        <label for="expenseDescription" class="form-label">
+                            Description (Optional)
+                        </label>
+
+                        <input type="text"
+                               id="expenseDescription"
+                               class="form-control"
+                               placeholder="Add additional details">
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <div class="col-12">
+
+                        <button type="submit"
+                                class="expense-save-btn">
+
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Save Expense
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- EXPENSE HISTORY -->
+        <div class="dashboard-panel expense-history-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h5>
+                        <i class="bi bi-clock-history me-2"></i>
+                        Expense History
+                    </h5>
+
+                    <p>View all your saved business expenses.</p>
+
+                </div>
+
+                <span class="low-stock-count">
+                    Expense Records
+                </span>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table transaction-table expense-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Expense Name</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="expenseTableBody">
+
+                        <tr>
+
+                            <td colspan="6" class="text-center">
+                                No expenses recorded yet.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="dashboard-footer">
+            © 2026 Dukaan Saathi. Made for small businesses.
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- EXPENSE PAGE STYLES -->
+<style>
+
+.expense-page {
+    background: #f5f7f4;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.expense-wrapper {
+    min-height: 100vh;
+}
+
+.expense-main {
+    min-width: 0;
+}
+
+.expense-summary-card .summary-icon {
+    background: #fff1df;
+    color: #df8d39;
+}
+
+.expense-summary-card:nth-child(2) .summary-icon {
+    background: #e8f5eb;
+    color: #25844b;
+}
+
+.expense-summary-card:nth-child(3) .summary-icon {
+    background: #e8f3fb;
+    color: #398ac0;
+}
+
+.expense-form-panel,
+.expense-history-panel {
+    background: #ffffff;
+}
+
+.expense-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #344d40;
+}
+
+.expense-form-panel .form-control,
+.expense-form-panel .form-select {
+    border: 1px solid #dce5dc;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.expense-form-panel .form-control:focus,
+.expense-form-panel .form-select:focus {
+    border-color: #25844b;
+    box-shadow: 0 0 0 3px rgba(37,132,75,0.08);
+}
+
+.expense-save-btn {
+    background: #25844b;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 22px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.expense-save-btn:hover {
+    background: #196a39;
+}
+
+.expense-table {
+    min-width: 750px;
+}
+
+.expense-table thead th {
+    background: #f7faf7;
+}
+
+.expense-delete-btn {
+    background: #fff0ed;
+    color: #d65e52;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 7px;
+}
+
+.expense-delete-btn:hover {
+    background: #d65e52;
+    color: white;
+}
+
+@media(max-width:768px) {
+
+    .expense-main {
+        padding: 75px 16px 25px;
+    }
+
+    .expense-save-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<!-- EXPENSE JAVASCRIPT -->
+<script src="../js/expenses.js"></script>
+
+
+<!-- MOBILE SIDEBAR SCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuButton = document.getElementById("expenseMenuToggle");
+    const sidebar = document.getElementById("expenseSidebar");
+
+    if (menuButton && sidebar) {
+
+        menuButton.addEventListener("click", function () {
+
+            sidebar.classList.toggle("sidebar-open");
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dukaan Saathi | Smart Business Assistant</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR START -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container">
+
+            <a class="navbar-brand brand-name" href="#">
+                <span class="brand-icon">🛍️</span>
+                Dukaan Saathi
+            </a>
+
+            <div class="d-flex align-items-center">
+                <span class="small text-muted d-none d-sm-inline">
+                    Made for local businesses
+                </span>
+                <span class="ms-2 fs-4">🇮🇳</span>
+            </div>
+
+        </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+
+    <!-- HERO SECTION START -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <!-- LEFT CONTENT -->
+                <div class="col-lg-6">
+
+                    <div class="tagline">
+                        <span class="green-dot"></span>
+                        YOUR SMART BUSINESS PARTNER
+                    </div>
+
+                    <h1 class="hero-title mt-4">
+                        Your Shop,<br>
+                        Your Voice,<br>
+                        Your Success.
+                    </h1>
+
+                    <p class="hero-description mt-4">
+                        Manage your shop, track sales, control expenses
+                        and check your stock — all with simple voice
+                        commands.
+                    </p>
+
+                    <!-- LANGUAGE SELECTION -->
+                    <h6 class="mt-4 mb-3">
+                        Choose Your Language
+                    </h6>
+
+                    <div class="language-buttons">
+                        <button class="language-btn active"
+                                onclick="changeLanguage('Hindi')">
+                            हिंदी
+                        </button>
+
+                        <button class="language-btn"
+                                onclick="changeLanguage('Gujarati')">
+                            ગુજરાતી
+                        </button>
+
+                        <button class="language-btn"
+                                onclick="changeLanguage('English')">
+                            English
+                        </button>
+                    </div>
+
+                    <!-- GET STARTED -->
+                   <a href="login.html" class="btn get-started-btn mt-4">
+    Get Started <span>→</span>
+</a>
+
+                    <p class="footer-tag mt-3">
+                        ✓ Simple • Smart • Voice Powered
+                    </p>
+
+                </div>
+
+
+                <!-- RIGHT CONTENT -->
+                <div class="col-lg-6">
+
+                    <div class="illustration-card">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center mb-4">
+
+                            <div>
+                                <p class="text-muted mb-1">
+                                    Hello, Shopkeeper!
+                                </p>
+
+                                <h4 class="fw-bold">
+                                    Your Shop Assistant
+                                </h4>
+                            </div>
+
+                            <span class="welcome-icon">👋</span>
+
+                        </div>
+
+
+                        <!-- SHOP ILLUSTRATION -->
+                        <div class="shop-box text-center">
+
+                            <div class="shop-emoji">🏪</div>
+
+                            <h3 class="shop-heading">
+                                Your Shop, Smarter!
+                            </h3>
+
+                            <p class="text-muted">
+                                Manage your business with your voice.
+                            </p>
+
+                            <div class="microphone-circle">
+                                🎙️
+                            </div>
+
+                            <p class="microphone-text">
+                                Speak • Manage • Grow
+                            </p>
+
+                        </div>
+
+
+                        <!-- FEATURE CARDS -->
+                        <div class="row g-3 mt-3">
+
+                            <div class="col-4">
+                                <div class="feature-card">
+                                    <div>💰</div>
+                                    <p>Sales</p>
+                                </div>
+                            </div>
+
+                            <div class="col-4">
+                                <div class="feature-card">
+                                    <div>📦</div>
+                                    <p>Stock</p>
+                                </div>
+                            </div>
+
+                            <div class="col-4">
+                                <div class="feature-card">
+                                    <div>📊</div>
+                                    <p>Reports</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- HERO SECTION END -->
+
+
+    <!-- FOOTER START -->
+    <footer class="footer-section">
+        <div class="container text-center">
+            <p>
+                © 2026 Dukaan Saathi.
+                Empowering Small Businesses Across India.
+            </p>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script>
+
+        function changeLanguage(language) {
+
+            const buttons = document.querySelectorAll(".language-btn");
+
+            buttons.forEach(button => {
+                button.classList.remove("active");
+            });
+
+            event.target.classList.add("active");
+
+            const title = document.querySelector(".hero-title");
+            const description = document.querySelector(".hero-description");
+            const startButton = document.querySelector(".get-started-btn");
+
+            if (language === "Hindi") {
+                title.innerHTML =
+                    "आपकी दुकान,<br>आपकी आवाज़,<br>आपकी सफलता।";
+
+                description.innerHTML =
+                    "अपनी दुकान, बिक्री, खर्च और स्टॉक को आसान आवाज़ के निर्देशों से मैनेज करें।";
+
+                startButton.innerHTML = "शुरू करें →";
+            }
+
+            else if (language === "Gujarati") {
+                title.innerHTML =
+                    "તમારી દુકાન,<br>તમારો અવાજ,<br>તમારી સફળતા.";
+
+                description.innerHTML =
+                    "તમારી દુકાન, વેચાણ, ખર્ચ અને સ્ટોકને સરળ વૉઇસ કમાન્ડથી મેનેજ કરો.";
+
+                startButton.innerHTML = "શરૂ કરો →";
+            }
+
+            else {
+                title.innerHTML =
+                    "Your Shop,<br>Your Voice,<br>Your Success.";
+
+                description.innerHTML =
+                    "Manage your shop, track sales, control expenses and check your stock — all with simple voice commands.";
+
+                startButton.innerHTML = "Get Started →";
+            }
+        }
+
+
+        function getStarted() {
+            alert("Welcome to Dukaan Saathi! Login page is coming next.");
+        }
+
+    </script>
+
+</body>
+</html>
